@@ -1,0 +1,319 @@
+/* css/styles.css - Estilos globales para todo el sistema de autenticación */
+
+/* ==================== ESTILOS GLOBALES ==================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Incluye padding y border en el ancho total */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fuente moderna */
+    min-height: 100vh; /* Altura mínima del viewport */
+    background: linear-gradient(135deg, #455035 0%, #30332B 100%); /* Degradado oscuro verde por defecto */
+    display: flex; /* Flexbox para centrar */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+}
+
+/* ==================== PÁGINA DE LOGIN ==================== */
+
+.login-container {
+    background: white; /* Fondo blanco del contenedor */
+    padding: 2.5rem; /* Espaciado interno */
+    border-radius: 12px; /* Bordes redondeados */
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2); /* Sombra para dar profundidad */
+    width: 100%; /* Ancho completo */
+    max-width: 400px; /* Ancho máximo de 400px */
+}
+
+.login-container h1 {
+    text-align: center; /* Centra el texto */
+    color: #30332B; /* Color verde oscuro */
+    margin-bottom: 2rem; /* Margen inferior */
+    font-size: 1.8rem; /* Tamaño de fuente */
+}
+
+.form-group {
+    margin-bottom: 1.5rem; /* Espaciado entre grupos de formulario */
+}
+
+.form-group label {
+    display: block; /* Ocupa todo el ancho disponible */
+    margin-bottom: 0.5rem; /* Margen inferior */
+    color: #555; /* Color gris medio */
+    font-weight: 500; /* Peso de fuente medio */
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"] {
+    width: 100%; /* Ancho completo */
+    padding: 0.75rem; /* Espaciado interno */
+    border: 2px solid #e0e0e0; /* Borde gris claro */
+    border-radius: 6px; /* Bordes redondeados */
+    font-size: 1rem; /* Tamaño de fuente */
+    transition: border-color 0.3s; /* Transición suave del color del borde */
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="password"]:focus {
+    outline: none; /* Quitamos el outline por defecto */
+    border-color: #8ACF23; /* Verde claro al hacer foco */
+}
+
+.login-container button[type="submit"] {
+    width: 100%; /* Ancho completo */
+    padding: 0.75rem; /* Espaciado interno */
+    background: linear-gradient(135deg, #8ACF23 0%, #79A537 100%); /* Degradado verde */
+    color: white; /* Texto blanco */
+    border: none; /* Sin borde */
+    border-radius: 6px; /* Bordes redondeados */
+    font-size: 1rem; /* Tamaño de fuente */
+    font-weight: 600; /* Peso de fuente semi-negrita */
+    cursor: pointer; /* Cursor de puntero */
+    transition: transform 0.2s, box-shadow 0.2s; /* Transiciones suaves */
+}
+
+.login-container button[type="submit"]:hover {
+    transform: translateY(-2px); /* Efecto de elevación al pasar el ratón */
+    box-shadow: 0 5px 15px rgba(138, 207, 35, 0.4); /* Sombra verde */
+}
+
+.login-container button[type="submit"]:active {
+    transform: translateY(0); /* Vuelve a la posición original al hacer clic */
+}
+
+.error-message {
+    background-color: #fee; /* Fondo rojo claro */
+    color: #c33; /* Texto rojo oscuro */
+    padding: 0.75rem; /* Espaciado interno */
+    border-radius: 6px; /* Bordes redondeados */
+    margin-bottom: 1rem; /* Margen inferior */
+    border-left: 4px solid #c33; /* Borde izquierdo rojo */
+    display: none; /* Oculto por defecto */
+}
+
+.error-message.show {
+    display: block; /* Se muestra cuando tiene la clase 'show' */
+}
+
+.credentials-hint {
+    background-color: #f0f9e6; /* Fondo verde muy claro */
+    padding: 1rem; /* Espaciado interno */
+    border-radius: 6px; /* Bordes redondeados */
+    margin-top: 1.5rem; /* Margen superior */
+    font-size: 0.9rem; /* Tamaño de fuente más pequeño */
+    color: #627A3D; /* Verde medio */
+    border-left: 4px solid #8ACF23; /* Borde verde claro */
+}
+
+.credentials-hint strong {
+    display: block; /* Ocupa todo el ancho */
+    margin-bottom: 0.5rem; /* Margen inferior */
+    color: #455035; /* Verde oscuro */
+}
+
+/* ==================== PÁGINA DE BIENVENIDA ==================== */
+
+body.welcome-page {
+    background: linear-gradient(135deg, #455035 0%, #30332B 100%); /* Degradado oscuro verde */
+    padding: 2rem; /* Espaciado interno */
+    display: block; /* Quitamos el flex del body global */
+    align-items: initial; /* Resetear alineación */
+    justify-content: initial; /* Resetear justificación */
+}
+
+.welcome-container {
+    max-width: 800px; /* Ancho máximo del contenedor */
+    margin: 0 auto; /* Centramos horizontalmente */
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+
+.welcome-container header {
+    display: flex; /* Flexbox para alinear elementos */
+    justify-content: space-between; /* Espacio entre elementos */
+    align-items: center; /* Alineación vertical */
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #f0f0f0; /* Línea separadora */
+}
+
+.welcome-container h1 {
+    color: #30332B; /* Verde oscuro */
+    font-size: 2rem;
+}
+
+.logout-btn {
+    background-color: #e53e3e; /* Rojo para el botón de salir */
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s; /* Transición suave */
+}
+
+.logout-btn:hover {
+    background-color: #c53030; /* Rojo más oscuro al pasar el ratón */
+    transform: translateY(-2px); /* Efecto de elevación */
+}
+
+.info-card {
+    background: linear-gradient(135deg, #f0f9e6 0%, #e8f5e0 100%); /* Degradado suave verde claro */
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.info-card h2 {
+    color: #79A537; /* Verde medio */
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.info-item {
+    display: flex; /* Flexbox para alinear ícono y texto */
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #444;
+}
+
+.info-item span {
+    margin-right: 0.75rem; /* Espacio entre ícono y texto */
+    font-size: 1.5rem; /* Tamaño del ícono emoji */
+}
+
+.loading {
+    text-align: center;
+    padding: 3rem;
+    color: #79A537; /* Verde */
+    font-size: 1.2rem;
+}
+
+.error-box {
+    background-color: #fee;
+    color: #c33;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #c33;
+    margin-bottom: 1rem;
+}
+
+.welcome-message {
+    background: linear-gradient(135deg, #8ACF23 0%, #79A537 100%); /* Degradado verde */
+    color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 500;
+    box-shadow: 0 5px 20px rgba(138, 207, 35, 0.3); /* Sombra con color verde */
+}
+
+/* ==================== PÁGINA DE ERROR 403 ==================== */
+
+body.error-page {
+    background: linear-gradient(135deg, #627A3D 0%, #455035 100%); /* Degradado de tonos medios */
+    display: flex; /* Mantenemos flex para centrar */
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.error-container {
+    background: white;
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    text-align: center; /* Centramos el contenido */
+    max-width: 500px; /* Ancho máximo */
+    width: 100%;
+}
+
+.error-icon {
+    font-size: 5rem; /* Tamaño grande del emoji */
+    margin-bottom: 1.5rem;
+    animation: shake 0.5s; /* Aplicamos animación de sacudida */
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); } /* Posición inicial y final */
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); } /* Movimiento a la izquierda */
+    20%, 40%, 60%, 80% { transform: translateX(10px); } /* Movimiento a la derecha */
+}
+
+.error-container h1 {
+    color: #e53e3e; /* Rojo para el título */
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.error-container p {
+    color: #666; /* Gris para el texto */
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6; /* Altura de línea para mejor legibilidad */
+}
+
+.btn-container {
+    display: flex; /* Flexbox para los botones */
+    gap: 1rem; /* Espacio entre botones */
+    justify-content: center; /* Centramos los botones */
+    flex-wrap: wrap; /* Permitimos que se envuelvan en pantallas pequeñas */
+}
+
+.btn-container button {
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s; /* Transición suave */
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #8ACF23 0%, #79A537 100%); /* Degradado verde */
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px); /* Efecto de elevación */
+    box-shadow: 0 5px 15px rgba(138, 207, 35, 0.4); /* Sombra verde al hacer hover */
+}
+
+.btn-secondary {
+    background-color: #e2e8f0; /* Gris claro */
+    color: #4a5568; /* Gris oscuro */
+}
+
+.btn-secondary:hover {
+    background-color: #cbd5e0; /* Gris más oscuro al hacer hover */
+}
+
+.info-box {
+    background-color: #f0f9e6; /* Verde muy claro */
+    border-left: 4px solid #8ACF23; /* Borde verde claro */
+    padding: 1rem;
+    margin-top: 2rem;
+    border-radius: 6px;
+    text-align: left; /* Alineamos el texto a la izquierda */
+}
+
+.info-box strong {
+    color: #455035; /* Verde oscuro */
+    display: block; /* Ocupa toda la línea */
+    margin-bottom: 0.5rem;
+}
+
+.info-box ul {
+    margin-left: 1.5rem; /* Sangría para la lista */
+    color: #627A3D; /* Verde medio */
+}
